@@ -103,7 +103,12 @@ final class NativeVisibilityEngine: MenuBarEngine {
     private let expandedLength: CGFloat = 20
 
     // .calibrating stands for "an activation is in flight".
-    private(set) var state: MenuBarEngineState = .expanded
+    private(set) var state: MenuBarEngineState = .expanded {
+        didSet {
+            // A click held back while the activation or collapse ran goes out once it ends.
+            if oldValue == .calibrating, state != .calibrating { scheduleHeldClockClick() }
+        }
+    }
     private(set) var layout: MenuBarLayout?
     // Told about every read taken from an unrestricted bar, with the raw
     // inventory it came from, and the sections that read listed (apps that only
@@ -157,6 +162,21 @@ final class NativeVisibilityEngine: MenuBarEngine {
     // not post; most menu-bar apps are agents. Fed only with pinned sections on.
     private let agentLaunches: NotificationCenter?
     private var workspaceObservers: [(NotificationCenter, NSObjectProtocol)] = []
+
+    // An app that starts while a restriction is held is not in any read until the
+    // next collapse from an unrestricted bar, which pinned sections with an
+    // always-hidden app never allow (#618). So its own items are read, alone: at
+    // these waits after the launch (1 s, 3 s and 10 s since it started), until
+    // they are found, the app quits, or the restriction is gone.
+    static let launchReadWaits: [TimeInterval] = [1, 2, 7]
+    var scheduleLaunchRead: (TimeInterval, @escaping () -> Void) -> Void = {
+        DispatchQueue.main.asyncAfter(deadline: .now() + $0, execute: $1)
+    }
+    // Told what a targeted read found, with the sections it settled, for the
+    // catalog behind Settings › Icons. Not an unrestricted read: it lists one app.
+    var onLaunchRead: ((MenuBarLayout, [MenuBarInventoryItem]) -> Void)?
+    private var launchReads: [String: Int] = [:]
+    private var launchReadCount = 0
 
     // Pinned sections (beta): with it on, the table decides each app's section
     // and a read only edits it (PinnedSectionResolver). Off, sections come from
@@ -547,15 +567,18 @@ final class NativeVisibilityEngine: MenuBarEngine {
             } else if !menuBarHidden {
                 self.lastCompleteLayout = layout
             }
+            var tableChanged = false
             if self.pinsSections() {
                 var observed = self.sectionMemory.sections
                 var table = self.pinnedSections.sections
+                let tableBefore = table
                 layout.sections = PinnedSectionResolver.resolve(read: layout.sections,
                                                                 launchedSinceRead: self.launchedSinceRead,
                                                                 ignoringDrags: self.ignoredDrags(),
                                                                 observed: &observed, table: &table)
                 self.sectionMemory.sections = observed
                 self.pinnedSections.sections = table
+                tableChanged = table != tableBefore
             } else {
                 self.sectionMemory.sections.merge(layout.sections) { _, read in read }
             }
@@ -565,6 +588,11 @@ final class NativeVisibilityEngine: MenuBarEngine {
             // bar lists nothing worth recording.
             if !menuBarHidden {
                 self.onUnrestrictedRead?(layout, inventory)
+            }
+            // The table grew or moved: an open Settings › Icons lists it at once.
+            // The controller skips what the engine posts, having applied it.
+            if tableChanged {
+                NotificationCenter.default.post(name: .pinnedSectionsChanged, object: self)
             }
             let filledIn = self.fillRunningAppsTheReadMissed(&layout)
             if !filledIn.isEmpty {
@@ -632,6 +660,7 @@ final class NativeVisibilityEngine: MenuBarEngine {
                 old?.invalidate()
                 self.watchClock()
                 completion(true)
+                self.scheduleHeldClockClick()
             case .failure(let error):
                 AppLog.publicLine("NativeVisibility: macOS refused the new hide list")
                 NSLog("NativeVisibility: activation failed: \(error.localizedDescription)")
@@ -639,7 +668,8 @@ final class NativeVisibilityEngine: MenuBarEngine {
                     // The old restriction is still the newest one, so the guards
                     // that wait for "nothing newer in flight" keep passing.
                     self.assertionGeneration = generation
-                    return completion(false)
+                    completion(false)
+                    return self.scheduleHeldClockClick()
                 }
                 // Fail open: never leave icons hidden after an error.
                 self.releaseAssertion()
@@ -714,6 +744,11 @@ final class NativeVisibilityEngine: MenuBarEngine {
 
     private func releaseAssertion() {
         temporaryAllow = nil
+        // The restriction is gone, so the clock works on its own again.
+        if heldClockClick != nil {
+            heldClockClick = nil
+            logClockNote(.noRestriction)
+        }
         generation += 1
         inFlightHold = nil
         assertion?.invalidate()
@@ -869,16 +904,47 @@ final class NativeVisibilityEngine: MenuBarEngine {
         onUserChangedBar?()
     }
 
-    private func clockClicked(at location: CGPoint) {
+    // How long a click held back for a swap stays good (#604, #616).
+    static let heldClockClickLifetime: TimeInterval = 2
+    // The public line for a click that was held, dropped or replayed; tests replace it.
+    var logClockNote: (ClockClickNote) -> Void = { AppLog.publicLine($0.line) }
+    // The one click waiting for a swap to land, with when the user made it. A newer
+    // click replaces it: two clicks on the clock are one wish to open the panel.
+    private var heldClockClick: (location: CGPoint, madeAt: TimeInterval)?
+
+    private func clockClicked(at location: CGPoint, madeAt: TimeInterval? = nil) {
+        guard assertion != nil else { return logClockNote(.noRestriction) }
+        // Presenting: no lift (a flash on the shared screen) and no expand (it
+        // would show Notification Center to the room).
+        guard !holdsPresentationList else { return logClockNote(.presenting) }
         // Not while an activation, a section read or a collapse's visibility
         // check is in flight: expanding or lifting now would cancel it, and a
         // cancelled collapse never reports back, leaving the bar stuck calibrating.
-        guard assertion != nil, generation == assertionGeneration, state != .calibrating else { return }
-        // Presenting: no lift (a flash on the shared screen) and no expand (it
-        // would show Notification Center to the room).
-        guard !holdsPresentationList else { return }
+        // The click waits for it, then goes out (`replayHeldClockClick`).
+        guard generation == assertionGeneration, state != .calibrating else {
+            if madeAt == nil { logClockNote(.queuedDuringSwap) }
+            heldClockClick = (location, madeAt ?? clockNow())
+            return
+        }
         NSLog("NativeVisibility: a click on the clock while \(state == .collapsed ? "collapsed; expanding" : "expanded")")
         notificationCenter.clockClicked(at: location, barCollapsed: state == .collapsed)
+    }
+
+    // After the swap's own completion has returned, so a replay that expands or
+    // collapses the bar never runs inside the collapse that just finished.
+    private func scheduleHeldClockClick() {
+        guard heldClockClick != nil else { return }
+        scheduleClockStep(0) { [weak self] in self?.replayHeldClockClick() }
+    }
+
+    private func replayHeldClockClick() {
+        guard let held = heldClockClick else { return }
+        // Another swap began meanwhile: it replays this one when it lands.
+        guard generation == assertionGeneration, state != .calibrating else { return }
+        heldClockClick = nil
+        guard clockNow() - held.madeAt <= Self.heldClockClickLifetime else { return logClockNote(.expired) }
+        logClockNote(.replayed)
+        clockClicked(at: held.location, madeAt: held.madeAt)
     }
 
     // The longest the restriction may stay lifted for one press, whatever the
@@ -940,16 +1006,17 @@ final class NativeVisibilityEngine: MenuBarEngine {
     }
 
     private func observeLaunches() {
-        func bundle(_ note: Notification) -> String? {
-            return (note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?.bundleIdentifier
+        func app(_ note: Notification) -> NSRunningApplication? {
+            return note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
         }
         for center in [workspaceNotifications, agentLaunches].compactMap({ $0 }) {
             workspaceObservers += [
                 (center, center.addObserver(forName: NSWorkspace.didLaunchApplicationNotification, object: nil, queue: .main) { [weak self] note in
-                    bundle(note).map { self?.applicationLaunched($0) }
+                    guard let app = app(note), let bundle = app.bundleIdentifier else { return }
+                    self?.applicationLaunched(bundle, pid: app.processIdentifier, bundleURL: app.bundleURL)
                 }),
                 (center, center.addObserver(forName: NSWorkspace.didTerminateApplicationNotification, object: nil, queue: .main) { [weak self] note in
-                    bundle(note).map { self?.applicationTerminated($0) }
+                    app(note)?.bundleIdentifier.map { self?.applicationTerminated($0) }
                 })
             ]
         }
@@ -960,14 +1027,29 @@ final class NativeVisibilityEngine: MenuBarEngine {
     // login items that start after Hidden Bar, an app quit at the last read).
     // It gets the section it was last read in, or visible if it never was.
     // An app the last read listed keeps that section.
-    func applicationLaunched(_ bundle: String) {
+    //
+    // `pid` and `bundleURL` come from the launch notification. An XPC service or
+    // an extension cannot own a status item (the inventory skips them too), so it
+    // changes nothing. A known pid lets an app nothing knows yet be read alone.
+    func applicationLaunched(_ bundle: String, pid: pid_t? = nil, bundleURL: URL? = nil) {
         guard bundle != ownBundleIdentifier,
               !MenuBarLayoutResolver.systemItemOwners.contains(bundle) else { return }
+        if let bundleURL, !AccessibilityMenuBarInventory.mayOwnStatusItems(bundleURL: bundleURL, bundleIdentifier: bundle) {
+            return
+        }
+        let isNew = layout?.sections[bundle] == nil && !isRemembered(bundle)
         launchedSinceRead.insert(bundle)
+        if isNew, let pid { scheduleLaunchReads(of: bundle, pid: pid) }
         guard var layout = layout, layout.sections[bundle] == nil else { return }
         layout.sections[bundle] = rememberedSection(of: bundle)
         self.layout = layout
         reconcileHold()
+    }
+
+    // Whether a section is saved for the app: its pinned one with the beta on,
+    // else where it was last read.
+    private func isRemembered(_ bundle: String) -> Bool {
+        return (pinsSections() ? pinnedSections.sections[bundle] : sectionMemory.sections[bundle]) != nil
     }
 
     // The section of an app no read lists yet: its pinned one with the beta on,
@@ -1092,6 +1174,88 @@ final class NativeVisibilityEngine: MenuBarEngine {
 
     func applicationTerminated(_ bundle: String) {
         launchedSinceRead.remove(bundle)
+        launchReads[bundle] = nil
+    }
+
+    private func scheduleLaunchReads(of bundle: String, pid: pid_t) {
+        // Held back: with nothing restricted the next collapse reads every app.
+        guard assertion != nil, inventory.isAuthorized, !holdsPresentationList else { return }
+        launchReadCount += 1
+        launchReads[bundle] = launchReadCount
+        attemptLaunchRead(of: bundle, pid: pid, token: launchReadCount, attempt: 0)
+    }
+
+    private func attemptLaunchRead(of bundle: String, pid: pid_t, token: Int, attempt: Int) {
+        guard attempt < Self.launchReadWaits.count else {
+            if launchReads[bundle] == token { launchReads[bundle] = nil }
+            NSLog("NativeVisibility: no status item found for a launched app after \(Self.launchReadWaits.count) reads; the next collapse reads it")
+            return
+        }
+        scheduleLaunchRead(Self.launchReadWaits[attempt]) { [weak self] in
+            guard let self = self, self.launchReads[bundle] == token else { return }
+            // Nothing held any more: the next collapse reads every app.
+            guard self.assertion != nil else {
+                self.launchReads[bundle] = nil
+                return
+            }
+            // A swap, collapse or presentation in flight, or a bar that is not
+            // placed: wait for the next read rather than give up.
+            guard self.state != .calibrating, self.inFlightHold == nil, self.generation == self.assertionGeneration,
+                  !self.holdsPresentationList, self.inventory.isAuthorized,
+                  let arrow = self.items?.toggleItem, let boundary = self.itemFrame(arrow),
+                  Self.isPlaced(arrow: boundary, displays: self.displays()) else {
+                return self.attemptLaunchRead(of: bundle, pid: pid, token: token, attempt: attempt + 1)
+            }
+            self.inventory.snapshot(pid: pid) { [weak self] found in
+                guard let self = self, self.launchReads[bundle] == token else { return }
+                let ours = found.filter { $0.bundleIdentifier == bundle }
+                guard !ours.isEmpty, self.assertion != nil else {
+                    return self.attemptLaunchRead(of: bundle, pid: pid, token: token, attempt: attempt + 1)
+                }
+                self.launchReads[bundle] = nil
+                self.launchRead(bundle, items: ours, boundary: boundary)
+            }
+        }
+    }
+
+    // Takes in the items one launched app showed. Its position says little: macOS
+    // puts a new icon far left, and an app the restriction hides reports a stale
+    // one. With pinned sections the position only feeds the resolver, which keeps
+    // a start from counting as a drag (`launchedSinceRead`) and gives a new app
+    // the section new apps get. Without them nothing places an app by position
+    // before the next whole read, so it keeps the section it had and stays shown.
+    // Settings › Icons and the catalog hear of it either way.
+    private func launchRead(_ bundle: String, items found: [MenuBarInventoryItem], boundary: CGRect) {
+        var section = rememberedSection(of: bundle)
+        var tableChanged = false
+        if pinsSections() {
+            var read: [String: MenuBarSection] = [bundle: section]
+            // Only an app the held list allows reports a fresh position.
+            if assertionBundles.contains(bundle) {
+                let resolved = MenuBarLayoutResolver.resolve(inventory: found, separatorFrame: boundary,
+                                                             alwaysHiddenSeparatorFrame: nil, displays: displays(),
+                                                             isLTR: isLTR(), excludingBundle: ownBundleIdentifier)
+                read = resolved.sections.isEmpty ? read : resolved.sections
+            }
+            var observed = sectionMemory.sections
+            var table = pinnedSections.sections
+            let before = table
+            section = PinnedSectionResolver.resolve(read: read, launchedSinceRead: launchedSinceRead,
+                                                    ignoringDrags: ignoredDrags(),
+                                                    observed: &observed, table: &table)[bundle] ?? section
+            sectionMemory.sections = observed
+            pinnedSections.sections = table
+            tableChanged = table != before
+        }
+        var merged = layout ?? MenuBarLayout(sections: [:])
+        merged.sections[bundle] = section
+        layout = merged
+        NSLog("NativeVisibility: a launched app showed its status item while a restriction is held; it is \(section)")
+        onLaunchRead?(MenuBarLayout(sections: [bundle: section]), found)
+        if tableChanged {
+            NotificationCenter.default.post(name: .pinnedSectionsChanged, object: self)
+        }
+        reconcileHold()
     }
 
     // Swaps the held restriction for the one wanted now: it also allows apps
@@ -1424,7 +1588,10 @@ final class AgentLaunchNotifications: NotificationCenter, @unchecked Sendable {
         observation = workspace.observe(\.runningApplications, options: [.old, .new]) { [weak self] _, change in
             guard let self = self, isActive() else { return }
             let notes = Self.notifications(kind: change.kind, inserted: change.newValue ?? [], removed: change.oldValue ?? [],
-                                           isAgent: { $0.activationPolicy != .regular })
+                                           isAgent: {
+                                               Self.reports(activationPolicy: $0.activationPolicy, bundleURL: $0.bundleURL,
+                                                            bundleIdentifier: $0.bundleIdentifier)
+                                           })
             DispatchQueue.main.async {
                 for (name, app) in notes {
                     self.post(name: name, object: nil, userInfo: [NSWorkspace.applicationUserInfoKey: app])
@@ -1437,6 +1604,15 @@ final class AgentLaunchNotifications: NotificationCenter, @unchecked Sendable {
     // handling for apps that start while collapsed (#446) misses every agent.
     static func isActive(pinnedSectionsEnabled: Bool) -> Bool {
         return true
+    }
+
+    // An agent that can own a status item. XPC services and extensions (WebKit
+    // helpers, widgets) start by the dozen and own none; the inventory skips
+    // them, and reporting them swapped the held list and read the bar for nothing
+    // (#604, #618). Same test as the inventory's, so the two never disagree.
+    static func reports(activationPolicy: NSApplication.ActivationPolicy, bundleURL: URL?, bundleIdentifier: String?) -> Bool {
+        return activationPolicy != .regular
+            && AccessibilityMenuBarInventory.mayOwnStatusItems(bundleURL: bundleURL, bundleIdentifier: bundleIdentifier)
     }
 
     static func notifications<App>(kind: NSKeyValueChange, inserted: [App], removed: [App],

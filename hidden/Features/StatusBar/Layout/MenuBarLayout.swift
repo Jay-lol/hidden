@@ -90,10 +90,16 @@ protocol MenuBarInventoryProviding: AnyObject {
     // they leave Accessibility, so that read lists none of them (#584 follow-up,
     // measured on 27.2.1).
     var menuBarWasHiddenAtLastSnapshot: Bool { get }
+    // One process's status items, delivered on the main queue; empty when it
+    // lists none yet or did not answer. An app the restriction allows reports
+    // fresh frames even while other apps are hidden, which is what the read of
+    // an app that just started relies on (#618).
+    func snapshot(pid: pid_t, completion: @escaping ([MenuBarInventoryItem]) -> Void)
 }
 
 extension MenuBarInventoryProviding {
     var menuBarWasHiddenAtLastSnapshot: Bool { return false }
+    func snapshot(pid: pid_t, completion: @escaping ([MenuBarInventoryItem]) -> Void) { completion([]) }
 }
 
 // A read lists no app's item although macOS's own extras are there: what a read

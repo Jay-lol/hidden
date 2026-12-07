@@ -59,6 +59,33 @@ final class AccessibilityMenuBarInventory: MenuBarInventoryProviding {
 
     private(set) var menuBarWasHiddenAtLastSnapshot = false
 
+    // The same read for one app that just started, with the longer timeout. A
+    // timeout answers empty so the caller reads again; an app that shows
+    // Accessibility nothing answers one unreadable item, as the full read does.
+    func snapshot(pid: pid_t, completion: @escaping ([MenuBarInventoryItem]) -> Void) {
+        guard let running = NSRunningApplication(processIdentifier: pid), !running.isTerminated,
+              Self.mayOwnStatusItems(bundleURL: running.bundleURL, bundleIdentifier: running.bundleIdentifier) else {
+            return completion([])
+        }
+        let app: App = (pid: pid, bundleIdentifier: running.bundleIdentifier, name: running.localizedName,
+                        runsOutsideApplicationsFolder: Self.runsOutsideApplicationsFolder(running.bundleURL))
+        DispatchQueue.global(qos: .userInitiated).async {
+            let items: [MenuBarInventoryItem]
+            switch Self.read(app, timeout: Self.retryTimeout) {
+            case .items(let read):
+                items = read
+            case .timedOut:
+                items = []
+            case .refused:
+                items = app.bundleIdentifier.map {
+                    [MenuBarInventoryItem(bundleIdentifier: $0, frame: .zero, isUnreadable: true, ownerName: app.name,
+                                          runsOutsideApplicationsFolder: app.runsOutsideApplicationsFolder)]
+                } ?? []
+            }
+            DispatchQueue.main.async { completion(items) }
+        }
+    }
+
     // Whether a process's status items are in Accessibility right now. Read off
     // the main thread, so asking about Hidden Bar itself cannot wait on itself.
     // nil when the process did not answer.

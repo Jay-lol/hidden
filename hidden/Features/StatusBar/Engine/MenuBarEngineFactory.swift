@@ -50,6 +50,11 @@ enum MenuBarEngineFactory {
                 ArrivalsController.shared.noteInventory(inventory)
                 catalog.record(layout: layout, inventory: inventory)
             }
+            // An app that starts while a restriction is held is read on its own (#618).
+            // Not `noteInventory`: that one takes a whole read and would drop every other app's icon count.
+            engine.onLaunchRead = { layout, inventory in
+                catalog.record(layout: layout, inventory: inventory)
+            }
             catalog.observeLaunches(on: [NSWorkspace.shared.notificationCenter, agentLaunches])
             return engine
         }

@@ -176,6 +176,85 @@ enum ClockPressOutcome: Equatable {
     case noClock
 }
 
+// Why a click on the clock was not acted on at once (#604, #616). Each case has a
+// fixed line for the public log: it never carries a position or an app name.
+enum ClockClickNote: Hashable {
+    // The monitor saw a click and dropped it.
+    case outsideMenuBar
+    case noClockElement
+    case missedClock
+    case panelAlreadyOpen
+    // The engine held it back, replayed it, or dropped it.
+    case presenting
+    case noRestriction
+    case queuedDuringSwap
+    case replayed
+    case expired
+
+    var line: StaticString {
+        switch self {
+        case .outsideMenuBar:
+            return "NativeVisibility: clock click dropped: the click was just outside the menu bar strip"
+        case .noClockElement:
+            return "NativeVisibility: clock click dropped: Accessibility found no clock in the menu bar"
+        case .missedClock:
+            return "NativeVisibility: clock click dropped: the click was beside the clock, not on it"
+        case .panelAlreadyOpen:
+            return "NativeVisibility: clock click dropped: Notification Center is already open"
+        case .presenting:
+            return "NativeVisibility: clock click dropped: presentation mode is hiding the bar"
+        case .noRestriction:
+            return "NativeVisibility: clock click dropped: no restriction is held, so the clock works on its own"
+        case .queuedDuringSwap:
+            return "NativeVisibility: clock click held: the hide list is being swapped; replaying when it lands"
+        case .replayed:
+            return "NativeVisibility: replaying the clock click held during the swap"
+        case .expired:
+            return "NativeVisibility: clock click dropped: the swap took too long, so the click is stale"
+        }
+    }
+}
+
+// The monitor sees every left click while a restriction is held, so a note is
+// public at most once per window per case.
+struct ClockNoteThrottle {
+    var window: TimeInterval = 5
+    private var lastLogged: [ClockClickNote: TimeInterval] = [:]
+
+    mutating func allows(_ note: ClockClickNote, at now: TimeInterval) -> Bool {
+        if let last = lastLogged[note], now - last < window { return false }
+        lastLogged[note] = now
+        return true
+    }
+}
+
+// What a left mouse-down means for the clock monitor, apart from the system
+// reads, so a test can drive every branch. The reads come last and run only for
+// a click in or beside the menu bar, as before.
+enum ClockMouseDown {
+    // How far from the clock still counts as a near miss worth a note.
+    static let nearMissDistance: CGFloat = 40
+
+    static func evaluate(modifiersBlock: Bool, inMenuBar: Bool, nearClockStrip: Bool, location: CGPoint,
+                         clockFrames: () -> [CGRect], panelIsOpen: () -> Bool,
+                         isLTR: Bool = Constant.isUsingLTRLanguage) -> (clock: CGRect?, note: ClockClickNote?) {
+        // ⌘-drag rearranges the bar and ⌃-click is a right click: not the clock's.
+        guard !modifiersBlock else { return (nil, nil) }
+        guard inMenuBar else { return (nil, nearClockStrip ? .outsideMenuBar : nil) }
+        let frames = clockFrames()
+        guard !frames.isEmpty else { return (nil, .noClockElement) }
+        guard let clock = frames.first(where: { SystemMenuBarClock.isOnClock(location, frame: $0, isLTR: isLTR) }) else {
+            let nearMiss = frames.contains { frame in
+                location.y >= frame.minY - nearMissDistance && location.y < frame.maxY + nearMissDistance
+                    && location.x >= frame.minX - nearMissDistance && location.x <= frame.maxX + nearMissDistance
+            }
+            return (nil, nearMiss ? .missedClock : nil)
+        }
+        guard !panelIsOpen() else { return (nil, .panelAlreadyOpen) }
+        return (clock, nil)
+    }
+}
+
 // When to bring the restriction back around one replayed press, and when to
 // stop waiting for the panel. Times are seconds since the press was posted.
 // Runs on one serial queue; `now` and `after` are injectable for tests.
@@ -435,15 +514,16 @@ final class SystemMenuBarClock: MenuBarClockProviding {
         guard let location = event.cgEvent?.location else { return }
         switch event.type {
         case .leftMouseDown:
-            // ⌘-drag rearranges the bar and ⌃-click is a right click.
-            guard event.modifierFlags.isDisjoint(with: [.command, .control]),
-                  Self.isInMenuBar(location),
-                  let clock = Self.clocks().first(where: { Self.isOnClock(location, frame: $0.frame) }),
-                  !Self.isNotificationCenterOpen else {
-                clickedClockFrame = nil
-                return
+            let verdict = ClockMouseDown.evaluate(
+                modifiersBlock: !event.modifierFlags.isDisjoint(with: [.command, .control]),
+                inMenuBar: Self.isInMenuBar(location), nearClockStrip: Self.isNearClockStrip(location),
+                location: location,
+                clockFrames: { Self.clocks().map(\.frame) },
+                panelIsOpen: { Self.isNotificationCenterOpen })
+            clickedClockFrame = verdict.clock
+            if let note = verdict.note, noteThrottle.allows(note, at: ProcessInfo.processInfo.systemUptime) {
+                logNote(note)
             }
-            clickedClockFrame = clock.frame
         case .leftMouseUp:
             defer { clickedClockFrame = nil }
             if let frame = clickedClockFrame, Self.isOnClock(location, frame: frame) {
@@ -454,15 +534,37 @@ final class SystemMenuBarClock: MenuBarClockProviding {
         }
     }
 
+    // Public log line for a dropped click; replaced by a test.
+    var logNote: (ClockClickNote) -> Void = { AppLog.publicLine($0.line) }
+    private var noteThrottle = ClockNoteThrottle()
+    // A click this far below the strip, and this near the screen edge the clock sits
+    // at, counts as aimed at the clock: only then is "outside the strip" worth a
+    // line. A click in a tab strip or a title bar elsewhere says nothing.
+    static let nearMenuBarMargin: CGFloat = 24
+    static let clockStripReach: CGFloat = 260
+
+    static func isNearClockStrip(_ location: CGPoint, isLTR: Bool = Constant.isUsingLTRLanguage) -> Bool {
+        guard isInMenuBar(location, margin: nearMenuBarMargin),
+              let screen = NSScreen.screens.first(where: { location.x >= $0.frame.minX && location.x <= $0.frame.maxX }) else { return false }
+        return isWithinClockReach(x: location.x, screenMinX: screen.frame.minX, screenMaxX: screen.frame.maxX, isLTR: isLTR)
+    }
+
+    // The clock is the last item before the screen edge: the right one in a
+    // left-to-right layout, the left one in a right-to-left layout.
+    static func isWithinClockReach(x: CGFloat, screenMinX: CGFloat, screenMaxX: CGFloat, isLTR: Bool) -> Bool {
+        let distance = isLTR ? screenMaxX - x : x - screenMinX
+        return distance >= 0 && distance <= clockStripReach
+    }
+
     // Keeps the Accessibility lookups to clicks in a menu bar. CoreGraphics
     // coordinates (origin at the primary display's top left).
-    static func isInMenuBar(_ location: CGPoint) -> Bool {
+    static func isInMenuBar(_ location: CGPoint, margin: CGFloat = 0) -> Bool {
         guard let primaryHeight = NSScreen.screens.first?.frame.maxY else { return false }
         return NSScreen.screens.contains { screen in
             let top = primaryHeight - screen.frame.maxY
             let height = max(screen.frame.maxY - screen.visibleFrame.maxY, screen.safeAreaInsets.top, NSStatusBar.system.thickness)
             return location.x >= screen.frame.minX && location.x <= screen.frame.maxX
-                && location.y >= top && location.y <= top + height
+                && location.y >= top && location.y <= top + height + margin
         }
     }
 
