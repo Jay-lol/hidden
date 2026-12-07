@@ -56,7 +56,7 @@ enum PaletteItemPresser {
     private static func menuBarBands() -> [CGRect] {
         guard let primaryHeight = NSScreen.screens.first?.frame.maxY else { return [] }
         return NSScreen.screens.map { screen in
-            let height = max(screen.frame.maxY - screen.visibleFrame.maxY, screen.safeAreaInsets.top, NSStatusBar.system.thickness)
+            let height = ScreenGeometry(screen).menuBarHeightFloor()
             return CGRect(x: screen.frame.minX, y: primaryHeight - screen.frame.maxY, width: screen.frame.width, height: height)
         }
     }

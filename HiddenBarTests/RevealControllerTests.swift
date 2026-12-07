@@ -253,9 +253,25 @@ final class RevealControllerTests: XCTestCase {
         world.enabled = [.shake]
         shake(at: 400)
         world.screens = [ScreenBand(frame: CGRect(x: 0, y: 0, width: 1440, height: 900),
-                                    visibleFrame: CGRect(x: 0, y: 0, width: 1440, height: 900), notchGap: nil)]
+                                    visibleFrame: CGRect(x: 0, y: 0, width: 1440, height: 900),
+                                    defaultThickness: 24, isMenuBarAutoHidden: false, notchGap: nil)]
         shake(at: 899)
         XCTAssertEqual(world.shown, 0)
+    }
+
+    // Given macOS auto-hide where visibleFrame == frame and isMenuBarAutoHidden == true
+    // When scrolling or clicking in the top band
+    // Then the gestures still reveal the bar
+    func test_autoHideBar_stillAllowsScrollAndClickReveal() {
+        world.screens = [ScreenBand(frame: CGRect(x: 0, y: 0, width: 1440, height: 900),
+                                    visibleFrame: CGRect(x: 0, y: 0, width: 1440, height: 900),
+                                    defaultThickness: 24, isMenuBarAutoHidden: true, notchGap: nil)]
+        world.enabled = [.scroll, .click]
+        scrollDown(at: CGPoint(x: 300, y: 890))
+        XCTAssertEqual(world.shown, 1)
+        world.collapsed = true
+        controller.ingestMouseDown(at: CGPoint(x: 300, y: 890))
+        XCTAssertEqual(world.shown, 2)
     }
 
     // MARK: presentation mode

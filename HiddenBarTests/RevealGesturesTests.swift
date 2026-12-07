@@ -141,7 +141,11 @@ final class RevealGesturesTests: XCTestCase {
     private let secondary = ScreenBand(frame: CGRect(x: 1440, y: 100, width: 1920, height: 1080),
                                        visibleFrame: CGRect(x: 1440, y: 100, width: 1920, height: 1056), notchGap: nil)
     private let fullScreen = ScreenBand(frame: CGRect(x: 0, y: 0, width: 1440, height: 900),
-                                        visibleFrame: CGRect(x: 0, y: 0, width: 1440, height: 900), notchGap: nil)
+                                        visibleFrame: CGRect(x: 0, y: 0, width: 1440, height: 900),
+                                        defaultThickness: 24, isMenuBarAutoHidden: false, notchGap: nil)
+    private let autoHide = ScreenBand(frame: CGRect(x: 0, y: 0, width: 1440, height: 900),
+                                      visibleFrame: CGRect(x: 0, y: 0, width: 1440, height: 900),
+                                      defaultThickness: 24, isMenuBarAutoHidden: true, notchGap: nil)
 
     func test_band_isTheStripAboveTheVisibleFrame() {
         XCTAssertTrue(MenuBarBand.contains(CGPoint(x: 700, y: 890), in: [primary]))
@@ -156,12 +160,39 @@ final class RevealGesturesTests: XCTestCase {
         XCTAssertTrue(MenuBarBand.contains(CGPoint(x: 2000, y: 1170), in: [primary, secondary]))
     }
 
-    // Given a full-screen app that hides the bar
-    // When the pointer is at the top
+    // Given a full-screen app that hides the bar (visibleFrame == frame, not auto-hide)
+    // When the pointer is at the top (even with realistic defaultThickness: 24 or a notch)
     // Then there is no band, so shake and scroll stay quiet
     func test_fullScreen_hasNoBand() {
         XCTAssertNil(fullScreen.rect)
         XCTAssertFalse(MenuBarBand.contains(CGPoint(x: 700, y: 899), in: [fullScreen]))
+        let notchedFullScreen = ScreenBand(frame: CGRect(x: 0, y: 0, width: 1512, height: 982),
+                                           visibleFrame: CGRect(x: 0, y: 0, width: 1512, height: 982),
+                                           safeAreaTop: 37, defaultThickness: 24, isMenuBarAutoHidden: false, notchGap: 660...852)
+        XCTAssertNil(notchedFullScreen.rect)
+        XCTAssertFalse(MenuBarBand.contains(CGPoint(x: 300, y: 970), in: [notchedFullScreen]))
+    }
+
+    // Given macOS auto-hide where visibleFrame == frame and isMenuBarAutoHidden == true
+    // When computing ScreenBand.rect
+    // Then it returns a non-zero top band at least defaultThickness tall
+    func test_autoHide_returnsNonZeroTopBand() {
+        XCTAssertEqual(autoHide.rect, CGRect(x: 0, y: 876, width: 1440, height: 24))
+        XCTAssertTrue(MenuBarBand.contains(CGPoint(x: 700, y: 890), in: [autoHide]))
+        XCTAssertFalse(MenuBarBand.contains(CGPoint(x: 700, y: 875), in: [autoHide]))
+    }
+
+    // Given a notched display with auto-hide (visibleFrame == frame, isMenuBarAutoHidden == true)
+    // When computing ScreenBand.rect
+    // Then safeAreaTop sets the band height
+    func test_autoHideNotch_respectsSafeAreaTop() {
+        let notchedAutoHide = ScreenBand(frame: CGRect(x: 0, y: 0, width: 1512, height: 982),
+                                         visibleFrame: CGRect(x: 0, y: 0, width: 1512, height: 982),
+                                         safeAreaTop: 37, defaultThickness: 24, isMenuBarAutoHidden: true, notchGap: 660...852)
+        XCTAssertEqual(notchedAutoHide.rect, CGRect(x: 0, y: 945, width: 1512, height: 37))
+        XCTAssertTrue(MenuBarBand.contains(CGPoint(x: 300, y: 950), in: [notchedAutoHide]))
+        XCTAssertFalse(MenuBarBand.contains(CGPoint(x: 300, y: 944), in: [notchedAutoHide]))
+        XCTAssertTrue(MenuBarBand.isInNotch(CGPoint(x: 756, y: 960), in: [notchedAutoHide]))
     }
 
     // Given a notched screen

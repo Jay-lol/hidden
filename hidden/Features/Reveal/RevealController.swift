@@ -26,12 +26,17 @@ struct SystemRevealEventMonitoring: RevealEventMonitoring {
 extension ScreenBand {
     /// Every attached screen's strip, with the camera housing where there is one.
     static func live() -> [ScreenBand] {
-        NSScreen.screens.map { screen in
+        let autoHidden = ScreenGeometry.isSystemMenuBarAutoHidden()
+        return NSScreen.screens.map { screen in
             var gap: ClosedRange<CGFloat>?
             if let left = screen.auxiliaryTopLeftArea, let right = screen.auxiliaryTopRightArea, left.maxX <= right.minX {
                 gap = left.maxX...right.minX
             }
-            return ScreenBand(frame: screen.frame, visibleFrame: screen.visibleFrame, notchGap: gap)
+            return ScreenBand(frame: screen.frame,
+                              visibleFrame: screen.visibleFrame,
+                              safeAreaTop: screen.safeAreaInsets.top,
+                              isMenuBarAutoHidden: autoHidden,
+                              notchGap: gap)
         }
     }
 }

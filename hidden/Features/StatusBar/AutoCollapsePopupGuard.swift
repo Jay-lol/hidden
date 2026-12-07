@@ -243,7 +243,7 @@ final class AutoCollapsePopupGuard {
         guard let primaryHeight = NSScreen.screens.first?.frame.maxY else { return [] }
         return NSScreen.screens.map { screen in
             let top = primaryHeight - screen.frame.maxY
-            let height = max(screen.frame.maxY - screen.visibleFrame.maxY, screen.safeAreaInsets.top, NSStatusBar.system.thickness)
+            let height = ScreenGeometry(screen).menuBarHeightFloor()
             return PopupGuardDisplay(menuBarBand: CGRect(x: screen.frame.minX, y: top, width: screen.frame.width, height: height),
                                      height: screen.frame.height)
         }
