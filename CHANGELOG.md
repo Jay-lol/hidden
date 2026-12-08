@@ -4,6 +4,7 @@
 
 ### Added
 - Brazilian Portuguese (pt-BR) translation: every string, the app menu, and the Settings › General › "App language" list, where it shows as "português (Brasil)".
+- l10n: Korean (ko) translation of every string and the app menu, using the terms macOS uses in Korean (메뉴 막대, 시스템 설정, 손쉬운 사용, 휴지통, 응용 프로그램). Settings › General › "App language" lists it as "한국어".
 
 ### Fixed
 - status-bar: keep auto-collapse pointer deferral, hover-to-expand, and reveal gestures (scroll, empty-click, shake) working when "Automatically hide and show the menu bar" is on by sharing the auto-hide-safe menu bar height floor across all band checks.

@@ -1,0 +1,327 @@
+/* 
+  Localizable.strings
+  Hidden Bar
+
+  Created by Licardo on 2020/3/9.
+  Copyright © 2020 Console Labs. All rights reserved.
+*/
+
+"Preferences..." = "설정...";
+"Toggle Auto Collapse" = "자동 숨기기 켜기/끄기";
+"Enable Auto Collapse" = "자동 숨기기 켜기";
+"Disable Auto Collapse" = "자동 숨기기 끄기";
+"Quit" = "종료";
+"macOS 27: get the working version..." = "macOS 27: 동작하는 버전 받기...";
+"Hidden Bar cannot hide icons on macOS 27" = "Hidden Bar가 macOS 27에서 아이콘을 숨길 수 없습니다";
+"macOS 27 no longer lets App Store apps hide menu-bar icons. Hidden Bar from github.com/consolelabs/hidden (free, open source) works on macOS 27." = "macOS 27부터는 App Store 앱이 메뉴 막대 아이콘을 숨길 수 없습니다. github.com/consolelabs/hidden에서 받는 Hidden Bar(무료, 오픈 소스)는 macOS 27에서 동작합니다.";
+"Open github.com/consolelabs/hidden" = "github.com/consolelabs/hidden 열기";
+"Close" = "닫기";
+"Don't show again" = "다시 보지 않기";
+"Hidden Bar on macOS 27" = "macOS 27의 Hidden Bar";
+"Or install it with Homebrew:" = "또는 Homebrew로 설치하세요:";
+"Import your settings from the App Store version?" = "App Store 버전의 설정을 가져올까요?";
+"Hidden Bar from the App Store keeps its settings in a separate place. Import them so this version starts the way you set it up." = "App Store 버전 Hidden Bar는 설정을 다른 곳에 저장합니다. 가져오면 이 버전도 설정해 둔 그대로 시작합니다.";
+"Import" = "가져오기";
+"Not now" = "나중에";
+"Move the App Store copy to the Trash?" = "App Store 버전을 휴지통으로 옮길까요?";
+"The App Store version of Hidden Bar is still installed:\n%@\nYou can restore it from the Trash later." = "App Store 버전 Hidden Bar가 아직 설치되어 있습니다:\n%@\n나중에 휴지통에서 되살릴 수 있습니다.";
+"Move to Trash" = "휴지통으로 이동";
+"Move Hidden Bar to the Applications folder?" = "Hidden Bar를 응용 프로그램 폴더로 옮길까요?";
+"Hidden Bar is running from outside Applications. The copy already in Applications goes to the Trash, then Hidden Bar relaunches from there." = "Hidden Bar가 응용 프로그램 폴더 밖에서 실행 중입니다. 응용 프로그램 폴더에 이미 있는 사본은 휴지통으로 옮기고, Hidden Bar를 그 폴더에서 다시 실행합니다.";
+"Hidden Bar is running from outside Applications. Move it there so it keeps working after you empty Downloads, then relaunch." = "Hidden Bar가 응용 프로그램 폴더 밖에서 실행 중입니다. 다운로드 폴더를 비워도 계속 동작하도록 응용 프로그램 폴더로 옮긴 뒤 다시 실행하세요.";
+"Move to Applications" = "응용 프로그램 폴더로 이동";
+"Hidden Bar from the App Store is running. Quit it and switch to this version?" = "App Store 버전 Hidden Bar가 실행 중입니다. 종료하고 이 버전으로 바꿀까요?";
+"Only one Hidden Bar can run at a time. The App Store version stays installed until you choose otherwise." = "Hidden Bar는 한 번에 하나만 실행할 수 있습니다. 따로 고르기 전까지 App Store 버전은 설치된 채로 남습니다.";
+"Quit and Switch" = "종료하고 바꾸기";
+"Cancel" = "취소";
+"OK" = "확인";
+"Hidden Bar can hide icons only from /Applications" = "Hidden Bar는 /Applications에 있어야 아이콘을 숨길 수 있습니다";
+"The App Store copy is in /Applications. Quit Hidden Bar, move /Applications/Hidden Bar.app to the Trash, drag this copy into Applications, then open it from there." = "App Store 버전이 /Applications에 있습니다. Hidden Bar를 종료하고 /Applications/Hidden Bar.app을 휴지통으로 옮긴 다음, 이 사본을 응용 프로그램 폴더로 끌어 넣고 거기서 여세요.";
+"This account can't add apps to /Applications. Ask an administrator to drag Hidden Bar into /Applications, then open it from there." = "이 계정은 /Applications에 앱을 넣을 수 없습니다. 관리자에게 Hidden Bar를 /Applications로 옮겨 달라고 한 뒤 거기서 여세요.";
+"Set Shortcut" = "단축키 설정";
+"Show Notch Items" = "노치 항목 보기";
+"Notch Overflow" = "노치 넘침";
+"Hidden Behind Notch (%d)" = "노치 뒤에 가려짐 (%d)";
+"Visible (%d)" = "보임 (%d)";
+"No items found (grant Accessibility permission)" = "항목 없음 (손쉬운 사용 권한을 허용하세요)";
+"Enable Notch Overflow (right-click ‹ to access hidden icons)" = "노치 넘침 켜기 (‹를 우클릭하면 숨긴 아이콘 보기)";
+"Tutorial text" = "
+항상 숨김 기능으로 아이콘을 깔끔하게 정리하세요. 설정 방법은 다음과 같습니다.
+켜는 방법:
+1. 항상 숨김 “|”(반투명 막대)를 켭니다.
+2. ⌘를 누른 채 그 막대를 일반 막대 왼쪽으로 끈 다음, 안 보이게 할 아이콘을 그 막대 왼쪽으로 옮깁니다.
+3. 마지막으로 ⌥ Option을 누른 채 접기 “<” 아이콘을 클릭하면 사라집니다.
+항상 숨김 아이콘을 보는 방법:
+1. Option을 누른 채 “<” 아이콘을 다시 클릭하면 보이고, 한 번 더 하면 다시 켜집니다. 즐겁게 쓰세요 😉!
+";
+"Show all icons while macOS would also hide one right of the arrow" = "macOS가 화살표 오른쪽 아이콘도 숨기려 할 때는 모든 아이콘 보기";
+"Check for Updates..." = "업데이트 확인...";
+"Automatically check for updates" = "자동으로 업데이트 확인";
+"Arrow style" = "화살표 모양";
+"Arrow" = "화살표";
+"Chevron" = "꺾쇠";
+"Dot" = "점";
+"Line" = "선";
+"Hidden Bar needs Accessibility access to hide icons." = "아이콘을 숨기려면 Hidden Bar에 손쉬운 사용 권한이 필요합니다.";
+"Open Settings…" = "설정 열기…";
+"Expand the bar when the pointer rests on the menu bar" = "포인터를 메뉴 막대에 올려 두면 펼치기";
+"Show the whole bar when the microphone or camera turns on" = "마이크나 카메라가 켜지면 막대 전체 보기";
+"Tutorial text (arrow boundary)" = "
+항상 숨김 기능으로 아이콘을 깔끔하게 정리하세요. 설정 방법은 다음과 같습니다.
+켜는 방법:
+1. 항상 숨김 “|”(반투명 막대)를 켭니다.
+2. ⌘를 누른 채 그 막대를 화살표 왼쪽으로 끈 다음, 안 보이게 할 아이콘을 그 막대 왼쪽으로 옮깁니다.
+3. 마지막으로 ⌥ Option을 누른 채 접기 “<” 아이콘을 클릭하면 사라집니다.
+항상 숨김 아이콘을 보는 방법:
+1. Option을 누른 채 “<” 아이콘을 다시 클릭하면 보이고, 한 번 더 하면 다시 켜집니다. 즐겁게 쓰세요 😉!
+";
+
+/* Settings window (1.12) */
+"General" = "일반";
+"Icons" = "아이콘";
+"Appearance" = "모양";
+"Advanced" = "고급";
+"About" = "정보";
+"Hidden Bar is working" = "Hidden Bar가 동작 중입니다";
+"Click the arrow in the menu bar, or press %@, to show hidden icons." = "메뉴 막대의 화살표를 클릭하거나 %@을(를) 누르면 숨긴 아이콘이 보입니다.";
+"Click the arrow in the menu bar to show hidden icons." = "메뉴 막대의 화살표를 클릭하면 숨긴 아이콘이 보입니다.";
+"Hidden Bar needs Accessibility access" = "Hidden Bar에 손쉬운 사용 권한이 필요합니다";
+"macOS 27 lets Hidden Bar hide icons only with this permission. Nothing is hidden until you turn it on." = "macOS 27에서는 이 권한이 있어야 Hidden Bar가 아이콘을 숨길 수 있습니다. 켜기 전까지는 아무것도 숨기지 않습니다.";
+"Open System Settings" = "시스템 설정 열기";
+"Move Hidden Bar to Applications" = "Hidden Bar를 응용 프로그램 폴더로 옮기기";
+"It is running from %@. macOS 27 hides icons only for apps in the Applications folder, so nothing is hidden yet." = "%@에서 실행 중입니다. macOS 27은 응용 프로그램 폴더에 있는 앱만 아이콘을 숨길 수 있어서, 아직 아무것도 숨기지 않았습니다.";
+"This App Store version can't hide icons on macOS 27" = "이 App Store 버전은 macOS 27에서 아이콘을 숨길 수 없습니다";
+"Apple's sandbox blocks hiding on macOS 27. Your settings below are kept." = "macOS 27에서는 Apple 샌드박스가 숨기기를 막습니다. 아래 설정은 그대로 유지됩니다.";
+"Learn More…" = "더 알아보기…";
+"Your menu bar" = "내 메뉴 막대";
+"Always hidden" = "항상 숨김";
+"Translucent bar" = "반투명 막대";
+"Hidden" = "숨김";
+"Separator" = "구분선";
+"Always shown" = "항상 보임";
+"Hold ⌘ and drag an icon left of the arrow to hide it." = "⌘를 누른 채 아이콘을 화살표 왼쪽으로 끌면 숨겨집니다.";
+"Hold ⌘ and drag an icon left of the | separator to hide it." = "⌘를 누른 채 아이콘을 | 구분선 왼쪽으로 끌면 숨겨집니다.";
+"Option-click the arrow to see always-hidden icons." = "Option을 누른 채 화살표를 클릭하면 항상 숨김 아이콘이 보입니다.";
+"Open Hidden Bar at login" = "로그인할 때 Hidden Bar 열기";
+"Could not update the login item" = "로그인 항목을 바꾸지 못했습니다";
+"Check System Settings > General > Login Items and make sure Hidden Bar is allowed." = "시스템 설정 > 일반 > 로그인 항목에서 Hidden Bar가 허용되어 있는지 확인하세요.";
+"Hide icons again" = "아이콘 다시 숨기기";
+"Never" = "안 함";
+"After %d seconds" = "%d초 후";
+"After 1 minute" = "1분 후";
+"Always-hidden section" = "항상 숨김 구역";
+"A second group, left of the hidden icons, that stays hidden when you click the arrow." = "숨긴 아이콘 왼쪽에 있는 두 번째 묶음으로, 화살표를 눌러도 계속 숨겨집니다.";
+"Keyboard shortcut" = "키보드 단축키";
+"Type a Shortcut…" = "단축키 입력…";
+"Clear" = "지우기";
+"Also show hidden icons when you" = "다음과 같이 해도 숨긴 아이콘 보기";
+"Rest the pointer on the menu bar" = "포인터를 메뉴 막대에 올려 두기";
+"Scroll down on the menu bar" = "메뉴 막대에서 아래로 스크롤하기";
+"Scroll up to hide them again." = "위로 스크롤하면 다시 숨겨집니다.";
+"Click empty space in the menu bar" = "메뉴 막대 빈 곳 클릭하기";
+"Shake the pointer at the top of the screen" = "화면 맨 위에서 포인터 흔들기";
+"Three quick side-to-side moves." = "좌우로 빠르게 세 번 흔들기.";
+"Clicking anywhere off the menu bar hides them again." = "메뉴 막대 밖 아무 곳이나 클릭하면 다시 숨겨집니다.";
+"Privacy and permissions" = "개인정보 보호 및 권한";
+"Accessibility" = "손쉬운 사용";
+"Allowed" = "허용됨";
+"Off" = "끔";
+"Show all icons when the microphone or camera turns on" = "마이크나 카메라가 켜지면 모든 아이콘 보기";
+"So you see which app is using it. Click the arrow to hide again." = "어떤 앱이 쓰는지 볼 수 있게 했습니다. 화살표를 클릭하면 다시 숨깁니다.";
+"Fade the arrow when icons are hidden" = "아이콘을 숨기면 화살표 흐리게";
+"The arrow turns almost invisible until you need it. It is still there to click." = "필요할 때까지 화살표가 거의 안 보이게 됩니다. 클릭은 그대로 됩니다.";
+"Each preview shows the arrow with icons hidden, then shown." = "미리보기마다 아이콘을 숨겼을 때와 보일 때의 화살표를 보여 줍니다.";
+"Show this window when Hidden Bar opens" = "Hidden Bar를 열 때 이 창 보기";
+"Make room for icons while they are shown" = "아이콘이 보이는 동안 자리 만들기";
+"Hides the menus of the app you are using while hidden icons are shown, so more icons fit." = "숨긴 아이콘이 보이는 동안 사용 중인 앱의 메뉴를 가려서 아이콘이 더 많이 들어가게 합니다.";
+"Reach icons behind the camera notch" = "카메라 노치 뒤 아이콘 보기";
+"Right-click the arrow to list icons the notch covers." = "화살표를 우클릭하면 노치에 가려진 아이콘 목록이 나옵니다.";
+"Pause hiding while macOS shows Now Playing, Focus and similar items" = "macOS가 지금 재생 중, 집중 모드 같은 항목을 보이는 동안 숨기기 멈추기";
+"macOS 27 hides these items whenever an app hides icons. While one shows, Hidden Bar hides nothing." = "macOS 27은 앱이 아이콘을 숨길 때마다 이 항목들도 숨깁니다. 이 중 하나가 보이는 동안 Hidden Bar는 아무것도 숨기지 않습니다.";
+"Seen on this Mac: %@." = "이 Mac에서 확인: %@.";
+"Hiding method" = "숨기는 방식";
+"macOS 27 visibility" = "macOS 27 표시";
+"The arrow is the edge. Picked for your macOS version." = "화살표가 경계입니다. 사용 중인 macOS 버전에 맞춰 골랐습니다.";
+"The | separator is the edge. Picked for your macOS version." = "| 구분선이 경계입니다. 사용 중인 macOS 버전에 맞춰 골랐습니다.";
+"Version" = "버전";
+"Direct download" = "직접 다운로드";
+"Mac App Store" = "Mac App Store";
+"Keeps your menu bar tidy." = "메뉴 막대를 깔끔하게 정리합니다.";
+"Check for updates automatically" = "자동으로 업데이트 확인";
+"Last checked %@." = "마지막 확인: %@.";
+"Check for Updates…" = "업데이트 확인…";
+"What's new" = "새로운 기능";
+"Updates come from the Mac App Store." = "업데이트는 Mac App Store에서 받습니다.";
+"Help and feedback" = "도움말 및 의견";
+"Report a problem" = "문제 신고";
+"On GitHub. Please say your macOS version and which Hidden Bar you use." = "GitHub에서 받습니다. macOS 버전과 사용 중인 Hidden Bar 종류를 적어 주세요.";
+"Email" = "이메일";
+"Source code" = "소스 코드";
+"Free and open source, MIT license." = "무료 오픈 소스, MIT 라이선스.";
+"Made by Console Labs" = "Console Labs 제작";
+
+/* Pinned sections (beta), Icons; English until translated */
+"Pinned sections (beta)" = "구역 고정 (베타)";
+"Keeps each app in the section you pick in Icons, also after it restarts. Applies at the next collapse." = "앱을 다시 켜도 아이콘 탭에서 고른 구역에 그대로 둡니다. 다음에 접을 때 적용됩니다.";
+"Turn On" = "켜기";
+"Pinned sections is off" = "구역 고정이 꺼져 있습니다";
+"Icons follow where macOS puts them. Turn on Pinned sections (beta) in Advanced to choose a section for each app." = "아이콘은 macOS가 놓은 자리를 따릅니다. 앱마다 구역을 고르려면 고급 탭에서 '구역 고정 (베타)'를 켜세요.";
+"Each app stays in the section you pick, also after it restarts. ⌘-dragging an icon across the arrow moves it too. Ignore drags keeps an app in its section even when its icon moves on its own (SwiftBar, BitBar)." = "앱을 다시 켜도 고른 구역에 그대로 둡니다. ⌘를 누른 채 아이콘을 화살표 너머로 끌어도 옮겨집니다. 드래그 무시를 켜면 아이콘이 저절로 움직여도(SwiftBar, BitBar) 앱을 원래 구역에 둡니다.";
+"No apps yet" = "아직 앱 없음";
+"Apps with a menu bar icon appear here after the bar collapses once." = "메뉴 막대 아이콘이 있는 앱은 막대를 한 번 접은 뒤 여기에 나타납니다.";
+
+/* Icons pane: names of macOS services and the "macOS" caption; English until translated */
+"Widgets and Live Activities" = "위젯 및 실시간 현황";
+"Calendar" = "캘린더";
+"AirDrop and Sharing" = "AirDrop 및 공유";
+"Shortcuts" = "단축키";
+"Photos" = "사진";
+"Printing" = "프린트";
+"Screen Sharing" = "화면 공유";
+"iPhone and iPad Apps" = "iPhone 및 iPad 앱";
+"Background Items" = "백그라운드 항목";
+"Wi-Fi" = "Wi-Fi";
+"macOS" = "macOS";
+"Reset" = "재설정";
+"Reset all to visible" = "모두 보임으로 재설정";
+"Shows every app, including ones that are not running now." = "지금 실행 중이 아닌 앱까지 모두 보여 줍니다.";
+"Ignore drags" = "드래그 무시";
+"Ignore drags keeps this app in its section even when its icon moves on its own (SwiftBar, BitBar). Dragging then changes nothing; the popup still does." = "드래그 무시를 켜면 아이콘이 저절로 움직여도(SwiftBar, BitBar) 이 앱을 원래 구역에 둡니다. 이때 드래그해도 바뀌지 않고, 팝업 메뉴로만 바뀝니다.";
+"Remove" = "제거";
+"Not running" = "실행 중 아님";
+"Visible" = "보임";
+"Show Everything" = "모두 보기";
+"Your menu bar is full" = "메뉴 막대가 꽉 찼습니다";
+"macOS moved the Hidden Bar arrow into the « button. Click « to reach it, or use the Hidden Bar hotkey. To keep the arrow in view, move some icons to the left of the arrow." = "macOS가 Hidden Bar 화살표를 « 버튼 안으로 옮겼습니다. «를 클릭하거나 Hidden Bar 단축키를 쓰세요. 화살표가 계속 보이게 하려면 아이콘 몇 개를 화살표 왼쪽으로 옮기세요.";
+"Some icons are in the « button" = "일부 아이콘이 « 버튼 안에 있습니다";
+"Some icons do not fit in the menu bar, so macOS moved them into its own « button. Click « to see them. To make room, move icons you rarely use to the always-hidden section." = "메뉴 막대에 다 들어가지 않는 아이콘은 macOS가 자체 « 버튼 안으로 옮겼습니다. «를 클릭하면 보입니다. 자리를 만들려면 자주 안 쓰는 아이콘을 항상 숨김 구역으로 옮기세요.";
+"Also used by %@" = "%@에서도 사용 중";
+"Show or hide icons" = "아이콘 보이기/숨기기";
+"Ask Me" = "물어보기";
+"Show It" = "보이기";
+"Hide It" = "숨기기";
+"When an app adds a new icon" = "앱이 새 아이콘을 추가하면";
+"Ask puts a dot on the arrow and keeps the icon shown until you choose." = "물어보기를 고르면 화살표에 점이 생기고, 고르기 전까지 아이콘을 보이게 둡니다.";
+"NEW" = "새로 생김";
+"Not chosen yet" = "아직 고르지 않음";
+"Not chosen yet. Not running now." = "아직 고르지 않음. 지금 실행 중 아님.";
+"New in your menu bar" = "메뉴 막대에 새로 생김";
+"%d new apps in your menu bar" = "메뉴 막대에 새 앱 %d개";
+"Choose once. Hidden Bar remembers, also after the app or your Mac restarts." = "한 번만 고르세요. 앱이나 Mac을 다시 켜도 Hidden Bar가 기억합니다.";
+"Not running now. It stays shown until you choose." = "지금 실행 중이 아닙니다. 고르기 전까지는 보이게 둡니다.";
+"Added %d icons. They show or hide together." = "아이콘 %d개를 추가했습니다. 함께 보이거나 숨겨집니다.";
+"Added an icon %@" = "아이콘 추가됨 %@";
+"just now" = "방금";
+"Show" = "보이기";
+"Hide" = "숨기기";
+"More" = "더 보기";
+"Always hide" = "항상 숨기기";
+"Kept" = "유지됨";
+"Not sure? It stays shown until you choose." = "잘 모르겠다면 고르기 전까지 보이게 둡니다.";
+"Settings…" = "설정…";
+"and %d more" = "외 %d개";
+"Hide All" = "모두 숨기기";
+"Show All" = "모두 보기";
+"Show leaves a new icon where macOS puts it. Nothing is asked." = "보이기를 고르면 새 아이콘을 macOS가 놓은 자리에 둡니다. 따로 묻지 않습니다.";
+"Hide moves a new icon to Hidden at once. Nothing is asked." = "숨기기를 고르면 새 아이콘을 바로 숨김으로 옮깁니다. 따로 묻지 않습니다.";
+"Find a hidden icon" = "숨긴 아이콘 찾기";
+"Opens a search under the arrow. Type a few letters, then press Return to open that app's menu." = "화살표 아래에 검색 창을 엽니다. 몇 글자를 입력하고 Return을 누르면 그 앱의 메뉴가 열립니다.";
+"Find a Hidden Icon..." = "숨긴 아이콘 찾기...";
+"Open" = "열기";
+"Opening…" = "여는 중…";
+"Open its menu" = "메뉴 열기";
+"Keep shown" = "계속 보이기";
+"Always hide" = "항상 숨기기";
+"%@ is shown in the menu bar now." = "이제 %@이(가) 메뉴 막대에 보입니다.";
+"%@ is not running." = "%@이(가) 실행 중이 아닙니다.";
+"Only hidden icons are listed. Shown icons are already one click away." = "숨긴 아이콘만 나옵니다. 보이는 아이콘은 바로 클릭하면 됩니다.";
+"No hidden icon matches \"%@\"" = "\"%@\"와(과) 맞는 숨긴 아이콘이 없습니다";
+"Nothing is hidden right now" = "지금은 아무것도 숨기지 않았습니다";
+"Hold ⌘ and drag an icon left of the arrow, or pick sections in Settings." = "⌘를 누른 채 아이콘을 화살표 왼쪽으로 끌거나, 설정에서 구역을 고르세요.";
+"Open Menu Bar Apps" = "메뉴 막대 앱 열기";
+"It reads which apps are in the menu bar and opens their menus. It never reads what is on your screen." = "메뉴 막대에 어떤 앱이 있는지 읽고 그 메뉴를 엽니다. 화면 내용은 절대 읽지 않습니다.";
+"%@ can't be opened from here" = "여기서는 %@을(를) 열 수 없습니다";
+"macOS hides Focus, Siri and Now Playing whenever Hidden Bar hides icons. Click the arrow to show everything." = "Hidden Bar가 아이콘을 숨길 때마다 macOS가 집중 모드, Siri, 지금 재생 중도 숨깁니다. 화살표를 클릭하면 모두 보입니다.";
+"Hidden Bar is not hiding icons right now" = "지금 Hidden Bar가 아이콘을 숨기지 않고 있습니다";
+"Every icon is already in the menu bar, so there is nothing to find. Open Settings to see why." = "모든 아이콘이 이미 메뉴 막대에 있어서 찾을 것이 없습니다. 이유는 설정에서 확인하세요.";
+"Its icon does not answer Accessibility. Click the arrow to show everything, then click its icon." = "이 앱 아이콘은 손쉬운 사용 요청에 응답하지 않습니다. 화살표를 클릭해 모두 보이게 한 다음 아이콘을 클릭하세요.";
+"Presenting" = "프레젠테이션 중";
+"Paused" = "멈춤";
+"Couldn't hide" = "숨기지 못함";
+"+%d more" = "+%d개 더";
+"Presentation mode is on" = "프레젠테이션 모드가 켜져 있습니다";
+"Started because \"%@\" is mirrored. Ends when mirroring stops." = "\"%@\"을(를) 미러링해서 시작했습니다. 미러링을 멈추면 끝납니다.";
+"Started because a display is mirrored. Ends when mirroring stops." = "디스플레이를 미러링해서 시작했습니다. 미러링을 멈추면 끝납니다.";
+"Started by you. It stays on until you stop it." = "직접 시작했습니다. 끌 때까지 켜져 있습니다.";
+"Hidden now: 1 app" = "지금 숨김: 앱 1개";
+"Hidden now: %d apps" = "지금 숨김: 앱 %d개";
+"1 sensitive app stays hidden even if you click the arrow" = "민감한 앱 1개는 화살표를 눌러도 계속 숨겨집니다";
+"%d sensitive apps stay hidden even if you click the arrow" = "민감한 앱 %d개는 화살표를 눌러도 계속 숨겨집니다";
+"Stop Presenting" = "프레젠테이션 모드 끝내기";
+"macOS's own items stay." = "macOS 기본 항목은 그대로 둡니다.";
+"Hiding paused: camera or microphone in use" = "숨기기 멈춤: 카메라나 마이크 사용 중";
+"Nothing is hidden right now, sensitive apps included. macOS 27 hides the capsule that names the app using your camera or microphone along with other icons, so Hidden Bar shows every icon when one turns on." = "지금은 민감한 앱을 포함해 아무것도 숨기지 않습니다. macOS 27은 카메라나 마이크를 쓰는 앱 이름을 알려 주는 캡슐도 다른 아이콘과 함께 숨기기 때문에, 둘 중 하나가 켜지면 Hidden Bar가 모든 아이콘을 보여 줍니다.";
+"To keep apps out of a shared screen during a call:" = "통화 중 공유 화면에 앱이 보이지 않게 하려면:";
+"Share one window, not the whole screen" = "화면 전체 대신 창 하나만 공유하기";
+"The menu bar is not in the picture." = "메뉴 막대는 화면에 나오지 않습니다.";
+"Quit sensitive apps before the call" = "통화 전에 민감한 앱 종료하기";
+"Hidden Bar will not quit apps for you." = "Hidden Bar가 앱을 대신 종료하지는 않습니다.";
+"Resumes on its own." = "저절로 다시 시작됩니다.";
+"Hide again" = "다시 숨기기";
+"Hidden Bar could not hide your icons" = "Hidden Bar가 아이콘을 숨기지 못했습니다";
+"macOS did not accept the request, so every icon is showing. Stop presentation mode and start it again, or quit the sensitive apps first." = "macOS가 요청을 받아들이지 않아 모든 아이콘이 보이고 있습니다. 프레젠테이션 모드를 껐다가 다시 켜거나, 민감한 앱을 먼저 종료하세요.";
+"1 app stays hidden" = "앱 1개는 계속 숨겨집니다";
+"%d apps stay hidden" = "앱 %d개는 계속 숨겨집니다";
+"Stop Presentation Mode" = "프레젠테이션 모드 끝내기";
+"Start Presentation Mode" = "프레젠테이션 모드 시작";
+"Presentation mode" = "프레젠테이션 모드";
+"Turn on automatically" = "자동으로 켜기";
+"When a display is mirrored." = "디스플레이를 미러링할 때.";
+"Sensitive apps" = "민감한 앱";
+"Stay hidden while presenting, even when you click the arrow, except while hiding is paused for the camera or microphone." = "프레젠테이션 중에는 화살표를 눌러도 계속 숨깁니다. 카메라나 마이크 때문에 숨기기가 멈춘 동안은 예외입니다.";
+"Every third-party app icon is hidden. macOS's own items stay." = "다른 회사 앱 아이콘은 모두 숨깁니다. macOS 기본 항목은 그대로 둡니다.";
+"Click Presenting to see how many apps are hidden, or to stop." = "'프레젠테이션 중'을 클릭하면 숨긴 앱 수를 보거나 끌 수 있습니다.";
+"If the camera or microphone turns on, hiding pauses once so macOS can show which app uses it." = "카메라나 마이크가 켜지면, 어떤 앱이 쓰는지 macOS가 보여 줄 수 있도록 숨기기를 한 번 멈춥니다.";
+"Hiding keeps going when the camera or microphone turns on, as set in Settings." = "설정에 따라 카메라나 마이크가 켜져도 계속 숨깁니다.";
+"Got it" = "확인";
+"How it works" = "동작 방식";
+"Start it with the shortcut above, the arrow's right-click menu, or automatically when a display is mirrored." = "위의 단축키나 화살표 우클릭 메뉴로 시작하거나, 디스플레이를 미러링할 때 자동으로 시작합니다.";
+"While it is on, every third-party app icon is hidden. macOS's own items stay. Reveal gestures and the new-app question wait." = "켜져 있는 동안 다른 회사 앱 아이콘은 모두 숨깁니다. macOS 기본 항목은 그대로 둡니다. 펼치기 동작과 새 앱 질문은 잠시 쉽니다.";
+"\"Find a hidden icon\" leaves sensitive apps out of its list too." = "'숨긴 아이콘 찾기' 목록에서도 민감한 앱은 빠집니다.";
+"If \"Show all icons when the microphone or camera turns on\" is on, a camera or microphone that turns on while you present pauses hiding once, so macOS can show which app uses it. Nothing is hidden meanwhile, sensitive apps included. Hiding resumes when you click Hide again or collapse the bar, or when the camera and microphone turn off. A camera or microphone already on when you start does not pause it. With the switch off, hiding never pauses." = "'마이크나 카메라가 켜지면 모든 아이콘 보기'가 켜져 있으면, 프레젠테이션 중 카메라나 마이크가 켜질 때 어떤 앱이 쓰는지 macOS가 보여 줄 수 있도록 숨기기를 한 번 멈춥니다. 그동안은 민감한 앱을 포함해 아무것도 숨기지 않습니다. '다시 숨기기'를 클릭하거나 막대를 접거나, 카메라와 마이크가 꺼지면 다시 숨깁니다. 시작할 때 이미 켜져 있던 카메라나 마이크로는 멈추지 않습니다. 스위치가 꺼져 있으면 숨기기를 멈추지 않습니다.";
+"Stop it from the Presenting capsule, the shortcut, or the right-click menu. An automatic start also ends when mirroring stops." = "'프레젠테이션 중' 캡슐, 단축키, 우클릭 메뉴로 끌 수 있습니다. 자동으로 시작했다면 미러링을 멈출 때도 끝납니다.";
+"Edit..." = "편집...";
+"None" = "없음";
+"Choose the apps that stay hidden while presenting, even when you click the arrow, except while hiding is paused for the camera or microphone." = "프레젠테이션 중에는 화살표를 눌러도 계속 숨길 앱을 고르세요. 카메라나 마이크 때문에 숨기기가 멈춘 동안은 예외입니다.";
+"Apps with a menu bar icon appear here once Hidden Bar has seen them." = "메뉴 막대 아이콘이 있는 앱은 Hidden Bar가 한 번 확인하면 여기에 나타납니다.";
+"Right-click on the arrow" = "화살표 우클릭";
+"Show menu" = "메뉴 보기";
+"Show always-hidden icons" = "항상 숨김 아이콘 보기";
+"Option-right-click the arrow to open the menu." = "Option을 누른 채 화살표를 우클릭하면 메뉴가 열립니다.";
+"Hidden Bar %@ is running. Quit it and switch to this version?" = "Hidden Bar %@이(가) 실행 중입니다. 종료하고 이 버전으로 바꿀까요?";
+"Only one Hidden Bar can run at a time. The older version stays where it is until you choose otherwise." = "Hidden Bar는 한 번에 하나만 실행할 수 있습니다. 따로 고르기 전까지 이전 버전은 그 자리에 그대로 남습니다.";
+"Hidden Bar could not move the App Store copy to the Trash" = "Hidden Bar가 App Store 버전을 휴지통으로 옮기지 못했습니다";
+"Drag it to the Trash in Finder instead:\n%@" = "대신 Finder에서 휴지통으로 끌어 주세요:\n%@";
+"a temporary folder" = "임시 폴더";
+"Quit this App Store version and move it to the Trash first. Homebrew does not install over it." = "먼저 이 App Store 버전을 종료하고 휴지통으로 옮기세요. Homebrew는 그 위에 덮어 설치하지 않습니다.";
+"Hiding is paused" = "숨기기를 멈췄습니다";
+"macOS hides these icons whatever Hidden Bar allows: %@. They sit right of the arrow, so the pause switch in Advanced keeps everything visible while they are there." = "Hidden Bar 설정과 상관없이 macOS가 이 아이콘들을 숨깁니다: %@. 화살표 오른쪽에 있으므로, 이 아이콘들이 있는 동안에는 고급 탭의 멈춤 스위치 때문에 모두 보이게 됩니다.";
+"icons with no name" = "이름 없는 아이콘";
+"Nothing to hide" = "숨길 것이 없음";
+"Every icon is right of the arrow, so there is nothing to hide. Hold Command and drag the arrow to the right of the icons you want to hide." = "모든 아이콘이 화살표 오른쪽에 있어서 숨길 것이 없습니다. Command를 누른 채 화살표를 숨길 아이콘들의 오른쪽으로 끄세요.";
+
+/* Language */
+"Language" = "언어";
+"App language" = "앱 언어";
+"System (follow macOS)" = "시스템 (macOS 따라가기)";
+"Takes effect after Hidden Bar restarts." = "Hidden Bar를 다시 시작하면 적용됩니다.";
+"Restart Hidden Bar to apply the new language." = "새 언어를 적용하려면 Hidden Bar를 다시 시작하세요.";
+"Restart Now" = "지금 다시 시작";
+"Later" = "나중에";
+"Restore settings from the App Store version" = "App Store 버전에서 설정 복원";
+"Copies the settings the App Store version saved into this version. Your current settings are replaced." = "App Store 버전에 저장된 설정을 이 버전으로 복사합니다. 지금 설정은 바뀝니다.";
+"Restore…" = "복원…";
+"Restore your settings from the App Store version?" = "App Store 버전의 설정을 복원할까요?";
+"This replaces the settings you have now with the ones the App Store version saved." = "지금 설정을 App Store 버전에 저장된 설정으로 바꿉니다.";
+"Restore" = "복원";
+"Settings restored: %d" = "복원한 설정: %d개";
